@@ -98,7 +98,7 @@
               and <a href="https://www.stanford.edu/" target="_blank" class="blue-link">Stanford University</a>.
             </p>
             <p>
-              During my B.Sc., I completed research internships at <a href="https://www.stanford.edu/" target="_blank" class="blue-link">Stanford University</a> (2023-2025, <a href="https://ai-sandbox.github.io/" target="_blank" class="blue-link">Alexander G Ioannidis</a>), 
+              During my B.Sc., I completed research internships at <a href="https://www.stanford.edu/" target="_blank" class="blue-link">Stanford University</a> (2023-2025, <a href="https://ai-sandbox.github.io/" target="_blank" class="blue-link">Prof. Alexander G Ioannidis</a>), 
               the <a href="https://ioc.upc.edu/en" target="_blank" class="blue-link">Institute of Industrial and Control Engineering (IOC)</a> (2024, <a href="https://www.isiahzaplana.com/" target="_blank" class="blue-link">Prof. Isiah Zaplana</a>), 
               and the <a href="https://www.bsc.es/" target="_blank" class="blue-link">Barcelona Supercomputing Center (BSC)</a> (2025, <a href="https://www.bsc.es/torrents-arenales-david" target="_blank" class="blue-link">Dr. David Torrents</a>). 
               After graduating, I was a research intern at the <a href="https://www.ebi.ac.uk/" target="_blank" class="blue-link">European Bioinformatics Institute (EMBL-EBI)</a> (2026, <a href="https://ewaldlab.org/" target="_blank" class="blue-link">Dr. Jess Ewald</a>).
@@ -172,7 +172,7 @@
 
     async function loadPublications() {
       try {
-        const response = await fetch('publication_list.bib');
+        const response = await fetch('publication_list.bib?v=' + Date.now());
         const text = await response.text();
         const bibEntries = parseBib(text);
         const container = document.getElementById('publications-container');
@@ -200,7 +200,7 @@
                 <div style="font-size: 0.95rem;">
                   <a href="${entry.url || '#'}" target="_blank">Paper</a>
                   ${entry.code ? ` / <a href="${entry.code}" target="_blank">Code</a>` : ''}
-                  ${entry.slides ? ` / <a href="${entry.slides}" target="_blank">Slides</a>` : ''}
+                  ${entry.slides ? ` / <a href="${encodeURI(entry.slides)}" target="_blank">Slides</a>` : ''}
                   / <button class="btn btn-link p-0" style="vertical-align: baseline; font-size: 0.95rem;" type="button" data-toggle="collapse" data-target="#bibtex-${index}">Expand BibTeX</button>
                   <div class="collapse mt-2" id="bibtex-${index}">
                     <div class="card card-body bg-light">
